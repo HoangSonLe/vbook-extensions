@@ -1,0 +1,29 @@
+{
+  "metadata": {
+    "name": "My Lane",
+    "author": "HoangSonLe",
+    "version": 1,
+    "source": "https://hoangsonle.github.io/truyen-hub",
+    "description": "Đọc truyện chữ nguyên sang trên My Lane (truyen-hub)",
+    "locale": "vi",
+    "regexp": "(?i)(https?://)?hoangsonle\\.github\\.io/truyen-hub/?#/(truyen|doc)/[^/?#]+(/\\d+)?/?",
+    "type": "novel",
+    "nsfw": false
+  },
+  "script": {
+    "home": "home.js",
+    "genre": "genre.js",
+    "search": "search.js",
+    "detail": "detail.js",
+    "toc": "toc.js",
+    "chap": "chap.js"
+  },
+  "config": {
+    "DOMAIN": {
+      "title": "Domain",
+      "default": "https://hoangsonle.github.io/truyen-hub",
+      "mode": "input",
+      "format": "text"
+    }
+  }
+}

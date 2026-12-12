@@ -1,0 +1,13 @@
+{
+  "name": "vbook-extensions",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "test": "node scripts/vbook.mjs test",
+    "build": "node scripts/vbook.mjs build"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

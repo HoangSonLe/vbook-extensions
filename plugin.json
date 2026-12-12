@@ -1,0 +1,19 @@
+{
+  "metadata": {
+    "author": "HoangSonLe",
+    "description": "Kho extension vBook của My Lane"
+  },
+  "data": [
+    {
+      "name": "My Lane",
+      "author": "HoangSonLe",
+      "path": "https://raw.githubusercontent.com/HoangSonLe/vbook-extensions/main/mylane/plugin.zip",
+      "version": 1,
+      "source": "https://hoangsonle.github.io/truyen-hub",
+      "icon": "https://raw.githubusercontent.com/HoangSonLe/vbook-extensions/main/mylane/icon.png",
+      "description": "Đọc truyện chữ nguyên sang trên My Lane (truyen-hub)",
+      "type": "novel",
+      "locale": "vi_VN"
+    }
+  ]
+}
