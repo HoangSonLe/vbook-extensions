@@ -2,23 +2,46 @@
 //   data/catalog.json                  -> danh sách truyện + thể loại
 //   data/stories/<slug>.json           -> chi tiết truyện + mục lục
 //   data/chapters/<slug>/<number>.json -> nội dung chương (mảng đoạn văn đã render HTML)
-let BASE_URL = "https://hoangsonle.github.io/truyen-hub";
+const DEFAULT_BASE_URL = "https://hoangsonle.github.io/truyen-hub";
+let BASE_URL = DEFAULT_BASE_URL;
 try {
     if (DOMAIN) BASE_URL = DOMAIN.replace(/\/+$/, "");
 } catch (error) {
 }
 
+// URL Cloudflare Worker đếm lượt đọc (xem truyen-hub/worker/README.md).
+// Để trống sẽ đọc trực tiếp từ GitHub Pages như cũ.
+let VIEWS_API = "https://truyen-hub-views.companywork1801.workers.dev";
+
 const PAGE_SIZE = 20;
 
-function getJson(path) {
-    let response = fetch(BASE_URL + "/" + path.replace(/^\/+/, ""));
-    if (!response.ok) return null;
-    // Host kiểu SPA có thể trả index.html (200) cho file không tồn tại.
+function viewsApiBase() {
     try {
+        if (typeof __VBOOK_TEST !== "undefined" && __VBOOK_TEST) return "";
+    } catch (error) {
+    }
+    if (BASE_URL !== DEFAULT_BASE_URL) return "";
+    return String(VIEWS_API || "").trim().replace(/\/+$/, "");
+}
+
+function getJsonUrl(fullUrl) {
+    try {
+        let response = fetch(fullUrl);
+        if (!response.ok) return null;
         return JSON.parse(response.text());
     } catch (error) {
         return null;
     }
+}
+
+function getStoryViews(slug) {
+    let api = viewsApiBase();
+    if (!api) return null;
+    return getJsonUrl(api + "/views/" + encodeURIComponent(slug));
+}
+
+function getJson(path) {
+    return getJsonUrl(BASE_URL + "/" + path.replace(/^\/+/, ""));
 }
 
 function storyLink(slug) {

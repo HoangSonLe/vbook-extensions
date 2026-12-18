@@ -98,6 +98,7 @@ function runScript(file, args, domain) {
   });
   const source =
     `const DOMAIN = ${JSON.stringify(domain)};\n` +
+    `const __VBOOK_TEST = true;\n` +
     expandLoads(fs.readFileSync(path.join(SRC_DIR, file), 'utf8')) +
     '\n;__result = execute.apply(null, __args);';
   vm.runInContext(source, context, { filename: file });

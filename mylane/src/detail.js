@@ -14,6 +14,10 @@ function execute(url) {
         "Số chữ: " + formatNumber(story.totalWords),
         "Cập nhật: " + story.updatedAt
     ];
+    let viewData = getStoryViews(target.slug);
+    if (viewData && typeof viewData.total === "number") {
+        info.splice(4, 0, "Lượt đọc: " + formatNumber(viewData.total));
+    }
     if (latest) info.push("Mới nhất: " + latest.title);
 
     let description = story.synopsis || "";
